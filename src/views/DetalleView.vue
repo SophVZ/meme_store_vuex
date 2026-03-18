@@ -42,45 +42,34 @@
 </template>
 
 <script>
-    import axios from 'axios';
-    import { carritoUtils } from '@/utils/carrito';
+    import { mapState, mapGetters, mapMutations, mapActions } from 'vuex';
     import LoginButton from '@/components/LoginButton.vue'; 
 
-    export default{
-        name:"DetalleView",
+    export default {
+        name: "DetalleView",
         components: {
             LoginButton
         },
-
-        props:['id'],
-        data(){
-            return{
-                producto: null,
-                totalItems:0
+        props: ['id'], 
+        computed: {
+            ...mapState(['productos']),
+            ...mapGetters(['totalItems']),
+            producto() {
+                return this.productos.find(p => p.id == this.id);
             }
         },
-        async mounted(){
-            await this.cargarProducto();
-            this.actualizarContador();
+        async created() {
+            if (this.productos.length === 0) {
+                await this.cargarProductos();
+            }
         },
-        methods:{
-            async cargarProducto(){
-                try{
-                    const response=await axios.get('/data/productos.json');
-                    const lista=response.data;
-                    this.producto=lista.find(p=>p.id==this.id);
-                } catch(error){
-                    console.error("Error al cargar detalles: ", error)
+        methods: {
+            ...mapActions(['cargarProductos']),
+            ...mapMutations(['AGREGAR_AL_CARRITO']),
+            agregarCarrito() {
+                if (this.producto) {
+                    this.AGREGAR_AL_CARRITO(this.producto);
                 }
-            },
-            agregarCarrito(){
-                if (this.producto){
-                    carritoUtils.agregar(this.producto);
-                    this.actualizarContador();
-                }
-            },
-            actualizarContador(){
-                this.totalItems=carritoUtils.contarTotal()
             }
         }
     }

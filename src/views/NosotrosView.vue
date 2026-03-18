@@ -13,9 +13,9 @@
         </nav>                                          
     </header>
     <main class="flex-grow-1 border-bottom mx-1">
-        <div class="pt-4">
+        <div class="d-flex flex-column align-items-center pt-4">
             <img src="/assets/IMG/descarga.jpeg" alt="gato" class="d-block mx-auto">
-            <div class="contenedor">
+            <div class="d-inline-block justify-content-center contenedor border border-dark rounded mt-3 pt-3 px-4">
                 <p>Pues ni yo se la verdad...</p>
             </div>
         </div>
@@ -23,45 +23,25 @@
 </template>
 
 <script>
-    import { carritoUtils } from '@/utils/carrito';
+    import { mapGetters } from 'vuex'; 
     import LoginButton from '@/components/LoginButton.vue' 
 
-    export default{
-        name:'NosotrosView',
+    export default {
+        name: 'NosotrosView',
         components: {
             LoginButton
         },
-        data(){
-            return{
-                totalItems:0
-            }
+        computed: {
+            ...mapGetters(['totalItems'])
         },
-        mounted(){
-            this.actualizarContador();
+        mounted() {
             this.irArriba();
         },
-        methods:{
-            actualizarContador(){
-                this.totalItems=carritoUtils.contarTotal()
-            },
-            irArriba(){
-                window.scrollTo({top: 0, behavior:'instant'})
+        methods: {
+            irArriba() {
+                window.scrollTo({ top: 0, behavior: 'instant' })
             }
         }
     }
 </script>
 
-<style scoped>
-.contenedor{
-    border: 1px solid black;
-    width: 50%;
-    height: 35px;
-    justify-self: center;
-    align-items: center;
-    display: flex;
-    justify-content: center;
-    border-radius: 5px;
-    padding: 20px;
-    margin: 20px;
-}
-</style>

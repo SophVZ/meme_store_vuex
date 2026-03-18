@@ -1,21 +1,61 @@
 import { createStore } from 'vuex'
 import { auth, db } from '../firebase/firebase.js' 
 import { signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from 'firebase/auth'
-import { collection, getDocs } from 'firebase/firestore'
+import { doc, setDoc, getDoc, collection, getDocs } from 'firebase/firestore'
 
 export default createStore({
   state: {
     productos: [],
     usuario: null,
-    carrito: []
+    carrito: JSON.parse(localStorage.getItem('carrito')) || {}
+  },
+  getters: {
+    totalItems: (state) => Object.values(state.carrito).reduce((acc, p) => acc + p.quantity, 0),
+    listaCarrito: (state) => Object.values(state.carrito),
+    esAdmin: (state) => state.usuario?.rol === 'admin' 
   },
   mutations: {
     SET_PRODUCTOS(state, payload) { state.productos = payload },
     SET_USUARIO(state, payload) { state.usuario = payload },
-    SET_CARRITO(state, payload) { state.carrito.push(payload) } // Lógica básica de carrito
+    
+    AGREGAR_AL_CARRITO(state, producto) {
+      const carritoAux = { ...state.carrito };
+      if (carritoAux[producto.id]) {
+        carritoAux[producto.id].quantity++;
+      } else {
+        carritoAux[producto.id] = {
+          id: producto.id,
+          nombre: producto.nombre || producto.title,
+          precio: parseFloat(producto.precio),
+          quantity: 1,
+          imagen: producto.imagen || producto.image
+        };
+      }
+      state.carrito = carritoAux;
+      localStorage.setItem('carrito', JSON.stringify(state.carrito));
+    },
+
+    MODIFICAR_CANTIDAD(state, { id, cambio }) {
+      if (state.carrito[id]) {
+        state.carrito[id].quantity += cambio;
+        if (state.carrito[id].quantity <= 0) delete state.carrito[id];
+        state.carrito = { ...state.carrito };
+        localStorage.setItem('carrito', JSON.stringify(state.carrito));
+      }
+    },
+
+    ELIMINAR_ITEM(state, id) {
+      delete state.carrito[id];
+      state.carrito = { ...state.carrito };
+      localStorage.setItem('carrito', JSON.stringify(state.carrito));
+    },
+
+    LIMPIAR_CARRITO(state) {
+      state.carrito = {};
+      localStorage.removeItem('carrito');
+    }
   },
   actions: {
-    // 1. CARGAR PRODUCTOS DE LA API (FIRESTORE) - Aquí usamos 'db'
     async cargarProductos({ commit }) {
       try {
         const querySnapshot = await getDocs(collection(db, "productos"));
@@ -25,30 +65,52 @@ export default createStore({
         console.error("Error al cargar productos:", error);
       }
     },
-
-    // 2. REGISTRO DE USUARIOS
     async registrarUsuario({ commit }, { email, password }) {
-      const res = await createUserWithEmailAndPassword(auth, email, password);
-      commit('SET_USUARIO', { email: res.user.email, uid: res.user.uid });
+      try {
+        const res = await createUserWithEmailAndPassword(auth, email, password);
+        const usuarioPerfil = {
+          uid: res.user.uid,
+          email: res.user.email,
+          rol: 'cliente',
+          fechaCreacion: new Date().toISOString()
+        };
+        await setDoc(doc(db, "usuarios", res.user.uid), usuarioPerfil);
+        commit('SET_USUARIO', usuarioPerfil);
+      } catch (error) {
+        console.error("Error en registro:", error.message); 
+        throw error; 
+      }
     },
-
-    // 3. LOGIN DE USUARIOS
     async login({ commit }, { email, password }) {
-      const res = await signInWithEmailAndPassword(auth, email, password);
-      commit('SET_USUARIO', { email: res.user.email, uid: res.user.uid });
+      try {
+        const res = await signInWithEmailAndPassword(auth, email, password);
+        const docRef = doc(db, "usuarios", res.user.uid);
+        const docSnap = await getDoc(docRef);
+        
+        if (docSnap.exists()) {
+          commit('SET_USUARIO', docSnap.data());
+        } else {
+          commit('SET_USUARIO', { email: res.user.email, uid: res.user.uid, rol: 'cliente' });
+        }
+      } catch (error) {
+        console.error("Error en login:", error.message); 
+        throw error;
+      }
     },
-
-    // 4. LOGOUT (CERRAR SESIÓN)
     async logout({ commit }) {
       await signOut(auth);
       commit('SET_USUARIO', null);
     },
-
-    // 5. PERSISTENCIA: Detectar si el usuario ya estaba logueado
     detectarUsuario({ commit }) {
-      onAuthStateChanged(auth, (user) => {
+      onAuthStateChanged(auth, async (user) => {
         if (user) {
-          commit('SET_USUARIO', { email: user.email, uid: user.uid });
+          const docRef = doc(db, "usuarios", user.uid);
+          const docSnap = await getDoc(docRef);
+          if (docSnap.exists()) {
+            commit('SET_USUARIO', docSnap.data());
+          } else {
+            commit('SET_USUARIO', { email: user.email, uid: user.uid, rol: 'cliente' });
+          }
         } else {
           commit('SET_USUARIO', null);
         }

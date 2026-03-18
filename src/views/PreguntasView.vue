@@ -22,8 +22,7 @@
                     </button>
                 </h2>
                 <div class="accordion-collapse collapse" :class="{'show':preguntaActiva===faq.id}">
-                    <div class="accordion-body">
-                        {{ faq.content }}
+                    <div class="accordion-body" v-html="faq.content">
                     </div>
                 </div>
             </div>            
@@ -32,17 +31,16 @@
 </template>
 
 <script>
-    import { carritoUtils } from '@/utils/carrito';
+    import { mapGetters } from 'vuex';
     import LoginButton from '@/components/LoginButton.vue' 
 
-    export default{
-        name:'PreguntasView',
+    export default {
+        name: 'PreguntasView',
         components: {
             LoginButton
         },
-        data(){
-            return{
-                totalItems:0,
+        data() {
+            return {
                 preguntaActiva: null,
                 faqs: [
                     { id: 1, title: '¿Qué son las Brain Coins?', content: 'Es nuestra moneda oficial. No valen nada en el mundo real, pero te cuestan <strong>espacio de almacenamiento cerebral</strong>. Al comprar un meme, borramos un recuerdo de tu infancia para hacer espacio al nuevo archivo .jpg.' },
@@ -54,16 +52,15 @@
                 ]
             }
         },
-        mounted(){
-            this.actualizarContador();
+        computed: {
+            ...mapGetters(['totalItems'])
+        },
+        mounted() {
             this.irArriba();
         },
-        methods:{
-            actualizarContador(){
-                this.totalItems=carritoUtils.contarTotal()
-            },
-            irArriba(){
-                window.scrollTo({top: 0, behavior:'instant'})
+        methods: {
+            irArriba() {
+                window.scrollTo({ top: 0, behavior: 'instant' })
             }
         }
     }

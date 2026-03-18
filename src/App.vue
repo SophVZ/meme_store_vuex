@@ -6,13 +6,13 @@
 </template>
 
 <script>
-import FooterComponent from './components/FooterComponent.vue';
+  import FooterComponent from './components/FooterComponent.vue';
 
-export default {
-  name: 'App',
-  components: {
-    FooterComponent
+  export default {
+    name: 'App',
+    components: {
+      FooterComponent
+    }
   }
-}
 </script>
 

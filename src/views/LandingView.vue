@@ -32,11 +32,11 @@
                         </li>
                     </ul>
                 </div>
-                <div>
+                <div class="d-flex align-items-center">
                     <LoginButton/>
                     <router-link to="/carrito" class="btn btn-success ms-2 ancho-btn">
                         <img src="/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
-                        Carrito <span>&nbsp;</span><span>{{ itemsCarrito }}</span>
+                        Carrito <span>&nbsp;</span><span>{{ totalItems }}</span>
                     </router-link>
                 </div>
             </div>
@@ -64,12 +64,12 @@
         </a>
     </main>
 
-    <div v-if="memeRegalo" class="modal fade" id="meme-modal" tabindex="-1">
+    <div v-if="memeRegalo" class="modal fade" id="meme-modal">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title">¡Meme de regalo! ¿lo quieres?</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="close"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body text-center">
                     <img :src="memeRegalo.url" alt="Cargando meme..." class="img-fluid rounded shadow-sm">
@@ -85,92 +85,103 @@
 </template>
 
 <script>
-    import axios from 'axios';
-    import { carritoUtils } from '@/utils/carrito';
-    import { Modal } from 'bootstrap';
-    import LoginButton from '@/components/LoginButton.vue' 
+  import { Modal } from 'bootstrap';
+  import LoginButton from '@/components/LoginButton.vue'
+  import { mapState, mapActions, mapGetters, mapMutations } from 'vuex';
 
-    export default{
-        name:"LandingView",
-        components: {
-            LoginButton
-        },
-        data(){
-            return{
-                categoriaActual:'todos',
-                productos:[],
-                itemsCarrito:0,
-                memeRegalo:null,
-                menuAbierto: false,
-                navbarColapsado: false,
-            }
-        },
-        async mounted(){
-            await this.cargarProductos();
-            this.actualizarContador();            
-            if (!localStorage.getItem('vistoMeme')){
-                this.obtenerRegalo()
-            }
-        },
-        methods:{
-            async cargarProductos(){
-                try{
-                    const response=await axios.get('/data/productos.json');
-                    this.productos=response.data;
-                } catch(error){
-                    console.error("Error al cargar productos.json: ", error)
-                }
-            },
-            async obtenerRegalo(){
-                try {
-                    const res=await axios.get('https://meme-api.com/gimme');
-                    this.memeRegalo=res.data;
-                    this.$nextTick(()=>{
-                        const modalEl=document.getElementById('meme-modal');
-                        if (modalEl){
-                            modalEl.removeAttribute('aria-hidden')
-                            const modal=new Modal(modalEl);
-                            modal.show();
-                        }                        
-                    })
-                } catch (e){console.error("Sin regalo hoy: ", e);}
-            },
-            reclamarRegalo(){
-                if (document.activeElement){
-                    document.activeElement.blur();
-                }
-                carritoUtils.agregar({
-                    id: 'regalo-'+Date.now(),
-                    nombre: `Regalo: ${this.memeRegalo.title}`,
-                    precio:0,
-                    imagen: this.memeRegalo.url
-                });
-                localStorage.setItem('vistoMeme', 'true');
-                this.actualizarContador();
-                const modalInstance=Modal.getInstance(document.getElementById('meme-modal'));
-                modalInstance.hide();
-            },
-            filtrar(categoria){
-                this.categoriaActual=categoria;
-                this.menuAbierto=false;
-                this.navbarColapsado=false;
-            },
-            agregarCarrito(producto){
-                carritoUtils.agregar(producto);
-                this.actualizarContador()
-            },
-            actualizarContador(){
-                this.itemsCarrito=carritoUtils.contarTotal()
-            },
-            irArriba(){
-                window.scrollTo({top:0, behavior:'smooth'})
-            }
-        },
-        computed:{
-            productosFiltrados(){
-                let lista=this.categoriaActual==='todos'?[...this.productos]:this.productos.filter(p=>p.categoria===this.categoriaActual);
-                return lista.sort((a,b)=>a.nombre.localeCompare(b.nombre))
-            }
-        }
+  export default {
+    name: "LandingView",
+    components: {
+      LoginButton
+    },
+    data() {
+      return {
+        categoriaActual: 'todos',
+        memeRegalo: null,
+        menuAbierto: false,
+        navbarColapsado: false,
+      }
+    },
+    async mounted() {
+      await this.cargarProductos();
+      
+      if (!localStorage.getItem('vistoMeme')) {
+        this.obtenerRegalo();
+      }
+    },
+    methods: {
+      ...mapActions(['cargarProductos']), 
+      ...mapMutations(['AGREGAR_AL_CARRITO']),
+
+      async obtenerRegalo() {
+    try {
+      const res = await fetch('https://meme-api.com/gimme');
+      if (!res.ok) throw new Error('Error en API');
+      
+      this.memeRegalo = await res.json();
+      
+      this.$nextTick(() => {
+    const modalEl = document.getElementById('meme-modal');
+    if (modalEl) {
+      modalEl.setAttribute('aria-hidden', 'false');
+
+      const modal = new Modal(modalEl, {
+        focus: false,   
+        backdrop: 'static' 
+      });
+      
+      modal.show();
     }
+  });
+
+    } catch (e) {
+      console.error("Sin regalo hoy, usando respaldo: ", e);
+      this.memeRegalo = {
+        title: "Meme de Respaldo (API Offline)",
+        url: "https://i.imgflip.com"
+      };
+    }
+  },
+
+  reclamarRegalo() {
+    if (document.activeElement) document.activeElement.blur();
+
+    this.AGREGAR_AL_CARRITO({
+      id: 'regalo-' + Date.now(),
+      nombre: `Regalo: ${this.memeRegalo.title}`,
+      precio: 0,
+      imagen: this.memeRegalo.url
+    });
+
+    localStorage.setItem('vistoMeme', 'true');
+    
+    const modalEl = document.getElementById('meme-modal');
+    const modalInstance = Modal.getInstance(modalEl);
+    if (modalInstance) modalInstance.hide();
+  },
+
+      filtrar(categoria) {
+          this.categoriaActual = categoria;
+          this.menuAbierto = false; 
+          this.navbarColapsado = false;
+      },
+
+      agregarCarrito(producto) {
+        this.AGREGAR_AL_CARRITO(producto);
+      },
+
+      irArriba() {
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+      }
+    },
+    computed: {
+      ...mapState(['productos']), 
+      ...mapGetters(['totalItems']), 
+
+      productosFiltrados() {
+        let lista = this.categoriaActual === 'todos'? [...this.productos]: this.productos.filter(p => p.categoria === this.categoriaActual);
+        return lista.sort((a, b) => a.nombre.localeCompare(b.nombre));
+      }
+    }
+  }
 </script>

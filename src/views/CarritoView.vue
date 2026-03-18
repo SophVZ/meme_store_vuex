@@ -5,7 +5,7 @@
                 <router-link class="navbar-brand m-0" to="/"> Meme Store </router-link>
                 <p class="h5 flex-grow-1 fw-bold d-none d-sm-block text-center m-0">Carrito de compras</p>
                 <LoginButton/>
-                <button class="btn btn-primary d-flex align-items-center gap-2" @click="vaciarCarrito">
+                <button class="btn btn-primary d-flex align-items-center gap-1 mx-1" @click="vaciarCarrito">
                     <span>¡Vaciar carrito!</span>
                     <span>&nbsp;</span>
                     <img src="/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top d-none d-lg-inline">
@@ -67,61 +67,46 @@
 </template>
 
 <script>
-    import { carritoUtils } from '@/utils/carrito';
+    import { mapState, mapGetters, mapMutations } from 'vuex';
     import LoginButton from '@/components/LoginButton.vue'; 
 
-    export default{
+    export default {
         name: 'CarritoView',
         components: {
             LoginButton
         },
-        data(){
-            return {
-                carro: carritoUtils.obtener()
-            }
-        },
         computed: {
-            totalItems(){
-                return Object.values(this.carro).reduce((acc,producto)=>acc+producto.quantity,0)
-            },
-            totalCarrito(){
-                return Object.values(this.carro).reduce((acc,producto)=>acc+(producto.precio*producto.quantity),0)
+            ...mapState({
+            carro: state => state.carrito
+            }),
+            ...mapGetters(['totalItems']),
+                        totalCarrito() {
+            return Object.values(this.carro).reduce((acc, p) => acc + (p.precio * p.quantity), 0);
             }
         },
-        methods:{
-            guardarYRefrescar(){
-                carritoUtils.guardar(this.carro);
-                this.carro={...this.carro}
+        methods: {
+            ...mapMutations(['MODIFICAR_CANTIDAD', 'ELIMINAR_ITEM', 'LIMPIAR_CARRITO']),
+            sumar(id) {
+                this.MODIFICAR_CANTIDAD({ id, cambio: 1 });
             },
-            sumar(id){
-                this.carro[id].quantity++;
-                this.guardarYRefrescar();
+            restar(id) {
+                this.MODIFICAR_CANTIDAD({ id, cambio: -1 });
             },
-            restar(id){
-                if(this.carro[id].quantity>1){
-                    this.carro[id].quantity--
-                }else{
-                    delete this.carro[id]
-                }
-                this.guardarYRefrescar();
+            eliminarCarrito(id) {
+                this.ELIMINAR_ITEM(id);
             },
-            eliminarCarrito(id){
-                delete this.carro[id];
-                this.guardarYRefrescar();
-            },
-            vaciarCarrito(){
-                if (confirm("¿En verdad quieres vaciar tu carrito?")){
-                    this.carro={};
-                    this.guardarYRefrescar();
+            vaciarCarrito() {
+                if (confirm("¿En verdad quieres vaciar tu carrito?")) {
+                    this.LIMPIAR_CARRITO();
                 }
             },
-            finalizarCompra(){
-                alert("¡Buuu, no funcionó!, es solo una web de practica.");
-                this.carro={};
-                this.guardarYRefrescar();
+            finalizarCompra() {
+                alert("¡Gracias por tu compra de práctica!");
+                this.LIMPIAR_CARRITO();
+                this.$router.push('/');
             },
-            irArriba(){
-                window.scrollTo({top:0, behavior:'smooth'})
+            irArriba() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
         }
     }

@@ -44,26 +44,44 @@
 </template>
 
 <script>
-export default {
-  data() {
-    return {
-      email: '',
-      password: '',
-      esRegistro: false
-    }
-  },
-  methods: {
-    async procesarFormulario() {
-      try {
-        const accion = this.esRegistro ? 'registrarUsuario' : 'login';
-        await this.$store.dispatch(accion, { email: this.email, password: this.password });
-        
-        alert(this.esRegistro ? "¡Cuenta creada con éxito!" : "¡Bienvenido/a de nuevo!");
-        this.$router.push('/'); // Al terminar, vamos al Home
-      } catch (error) {
-        alert("Error: Datos inválidos o usuario ya existe.");
+  import { mapGetters, mapActions } from 'vuex'
+
+  export default {
+    name: 'LoginView',
+    data() {
+      return {
+        email: '',
+        password: '',
+        esRegistro: false
+      }
+    },
+    computed: {
+      ...mapGetters(['totalItems'])
+    },
+    methods: {
+      ...mapActions(['registrarUsuario', 'login']),
+      
+      async procesarFormulario() {
+        if (this.password.length < 6) {
+          alert("La contraseña debe tener al menos 6 caracteres");
+          return;
+        }
+
+        try {
+          if (this.esRegistro) {
+            await this.registrarUsuario({ email: this.email, password: this.password });
+            alert("¡Cuenta creada con éxito!");
+          } else {
+            await this.login({ email: this.email, password: this.password });
+            alert("¡Bienvenido/a de nuevo!");
+          }
+          
+          this.$router.push('/'); 
+        } catch (error) {
+          console.error(error);
+          alert("Error en la autenticación. Revisa tus datos.");
+        }
       }
     }
   }
-}
 </script>
