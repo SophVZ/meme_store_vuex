@@ -4,6 +4,7 @@
             <div class="container-fluid">
                 <router-link class="navbar-brand" to="/"> Meme Store </router-link>
                 <p class="text-center fw-bold fs-4 m-auto d-none d-md-block">Preguntas Frecuentes (FAQception)</p>
+                <LoginButton/>
                 <router-link class="btn btn-success ms-2 ancho-btn" to="/carrito">
                         <img src="/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
                         Carrito <span>&nbsp;</span><span>{{ totalItems }}</span>
@@ -32,8 +33,13 @@
 
 <script>
     import { carritoUtils } from '@/utils/carrito';
+    import LoginButton from '@/components/LoginButton.vue' 
+
     export default{
         name:'PreguntasView',
+        components: {
+            LoginButton
+        },
         data(){
             return{
                 totalItems:0,

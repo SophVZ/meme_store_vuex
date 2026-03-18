@@ -4,6 +4,7 @@
             <div class="container-fluid d-flex justify-content-between align-items-center">
                 <router-link class="navbar-brand m-0" to="/"> Meme Store </router-link>
                 <p class="h5 flex-grow-1 fw-bold d-none d-sm-block text-center m-0">Carrito de compras</p>
+                <LoginButton/>
                 <button class="btn btn-primary d-flex align-items-center gap-2" @click="vaciarCarrito">
                     <span>¡Vaciar carrito!</span>
                     <span>&nbsp;</span>
@@ -66,10 +67,14 @@
 </template>
 
 <script>
-import { carritoUtils } from '@/utils/carrito';
+    import { carritoUtils } from '@/utils/carrito';
+    import LoginButton from '@/components/LoginButton.vue'; 
 
     export default{
         name: 'CarritoView',
+        components: {
+            LoginButton
+        },
         data(){
             return {
                 carro: carritoUtils.obtener()

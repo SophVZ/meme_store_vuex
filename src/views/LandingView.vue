@@ -33,6 +33,7 @@
                     </ul>
                 </div>
                 <div>
+                    <LoginButton/>
                     <router-link to="/carrito" class="btn btn-success ms-2 ancho-btn">
                         <img src="/assets/IMG/cart.svg" alt="carrito" width="30" height="24" class="d-inline-block align-text-top">
                         Carrito <span>&nbsp;</span><span>{{ itemsCarrito }}</span>
@@ -87,9 +88,13 @@
     import axios from 'axios';
     import { carritoUtils } from '@/utils/carrito';
     import { Modal } from 'bootstrap';
+    import LoginButton from '@/components/LoginButton.vue' 
 
     export default{
         name:"LandingView",
+        components: {
+            LoginButton
+        },
         data(){
             return{
                 categoriaActual:'todos',
