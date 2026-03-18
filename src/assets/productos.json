@@ -1,0 +1,203 @@
+[
+    {
+        "id": "prod-dogos-cheems",
+        "nombre": "Cheems",
+        "precio": 1200,
+        "categoria": "dogos",
+        "imagen": "/assets/IMG/dogos/dogos_chems.jpeg",
+        "detalles": "Cheems (en chino: 奇姆斯) es un meme de internet originado a partir de la fotografía de un perro de raza shiba inu chino llamado Balltze. El nombre del meme deriva de la palabra 'cheemsburger', la cual es una grafía incorrecta de la palabra en inglés 'cheeseburger', que quiere decir en español 'hamburguesa con queso' <sup><a href='https://es.wikipedia.org/wiki/Cheems' target='_blank' rel='noopener noreferrer' data-bs-toggle='tooltip' data-bs-placement='top' title='Wikipedia: Cheems'>[1]</a></sup>."
+    },
+    {
+        "id": "prod-gatos-ensalada",
+        "nombre": "The salad cat",
+        "precio": 950,
+        "categoria": "gatos",
+        "imagen": "/assets/IMG/gatos/gato_ensalada.jpeg",
+        "detalles": " <span class='fst-italic'>\"The salad cat\"</span>, o <span class='fst-italic'>\"Mujer gritándole a un gato\"</span> es un meme de internet usado por primera vez en una publicación de la usuaria de Twitter @MISSINGEGIRL el 1 de mayo de 2019. Yuxtapone dos imágenes: a la izquierda, una escena de The Real Housewives of Beverly Hills, y una imagen subida a Tumblr en junio de 2018, que muestra a Smudge, un gato de Ottawa, Ontario, sentado en una mesa detrás de una ensalada con una expresión aparentemente desconcertada.<sup><a href='https://en.wikipedia.org/wiki/Woman_yelling_at_a_cat' target='_blank' rel='noopener noreferrer' data-bs-toggle='tooltip' data-bs-placement='top' title='Wikipedia: Salad cat'>[1]</a></sup>."
+    },
+    {
+        "id": "prod-birbs-borb",
+        "nombre": "Bird, birb, borb",
+        "precio": 300,
+        "categoria": "birbs",
+        "imagen": "/assets/IMG/birbs/birb_borb.jpeg",
+        "detalles": "Es una verdad (casi) universalmente reconocida que las aves existen. Una verdad algo menos universalmente reconocida que una parte de ellas son \"birbs\": una clasificación aviar en línea un tanto ambigua que abarca lo pequeño (por lo general), lo redondo (a menudo) y lo lindo (siempre). Considere entonces el borb . Urban Dictionary proporciona la definición canónica: un pájaro gordo. Esta aparente gordura no es incidental a su atractivo, sino fundamental: mientras que la redondez del clásico birb es solo un componente de su atractivo, el borb es la redondez. <sup><a href='https://www.audubon.org/magazine/whats-difference-between-borb-and-floof#:~:text=This%2C%20then%2C%20is%20Audubon's%20taxonomy,when%20the%20mood%20suits%20them.'' target='_blank' rel='noopener noreferrer' data-bs-toggle='tooltip' data-bs-placement='top' title=\"¿Cuál es la diferencia entre un 'Borb' y un 'Floof'?\">[1]</a></sup>."
+    },
+    {
+        "id": "prod-gatos-enojado",
+        "nombre": "Grumpy cat",
+        "precio": 580,
+        "categoria": "gatos",
+        "imagen": "/assets/IMG/gatos/gato_enojado.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. " 
+        },
+        {
+        "id": "prod-gatos-uhu" ,
+        "nombre": "HUH",
+        "precio": 450,
+        "categoria": "gatos",
+        "imagen": "/assets/IMG/gatos/gato_huh.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-gatos-tociendo",
+        "nombre": "Gato tociendo",
+        "precio": 450,
+        "categoria": "gatos",
+        "imagen": "/assets/IMG/gatos/gato_tociendo.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-gatos-uia",
+        "nombre": "U-I-A",
+        "precio": 890,
+        "categoria": "gatos",
+        "imagen": "/assets/IMG/gatos/gato_uia.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-birbs-consume",
+        "nombre": "Consume",
+        "precio": 470,
+        "categoria": "birbs",
+        "imagen": "/assets/IMG/birbs/birb_consume.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-birbs-paloma",
+        "nombre": "Cute paloma",
+        "precio": 380,
+        "categoria": "birbs",
+        "imagen": "/assets/IMG/birbs/birb_paloma.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-birbs-pricing",
+        "nombre": "Pircing",
+        "precio": 350,
+        "categoria": "birbs",
+        "imagen": "/assets/IMG/birbs/birb_pircing.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-dogos-cachorro",
+        "nombre": "Jotchua",
+        "precio": 560,
+        "categoria": "dogos",
+        "imagen": "/assets/IMG/dogos/dogos_cachorro.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-dogos-mesa",
+        "nombre": "Perrito apenado",
+        "precio": 350,
+        "categoria": "dogos",
+        "imagen": "/assets/IMG/dogos/dogos_mesa.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-dogos-o-o",
+        "nombre": "Judging Chihuahua",
+        "precio": 450,
+        "categoria": "dogos",
+        "imagen": "/assets/IMG/dogos/dogos_o-o.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-seadoggo-ball",
+        "nombre": "Foca bolita",
+        "precio": 340,
+        "categoria": "seadoggo",
+        "imagen": "/assets/IMG/sea_doggo/seadoggo_ball.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-seadoggo-o-o",
+        "nombre": "Foca confundida",
+        "precio": 560,
+        "categoria": "seadoggo",
+        "imagen": "/assets/IMG/sea_doggo/seadoggo_o-o.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-seadoggo-piscina",
+        "nombre": "Foquita en piscina",
+        "precio": 480,
+        "categoria": "seadoggo",
+        "imagen": "/assets/IMG/sea_doggo/seadoggo_piscina.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-seadoggo-pupper",
+        "nombre": "Sea pupper con Land pupper",
+        "precio": 350,
+        "categoria": "seadoggo",
+        "imagen": "/assets/IMG/sea_doggo/seadoggo_pupper.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-shrek-shrek4",
+        "nombre": "Shrek fachero",
+        "precio": 450,
+        "categoria": "shrek",
+        "imagen": "/assets/IMG/shrek/shrek4.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-sherk-sherk1",
+        "nombre": "Shrek \"Mmm\"",
+        "precio": 540,
+        "categoria": "shrek",
+        "imagen": "/assets/IMG/shrek/shrek1.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-shrek-shrek2",
+        "nombre": "Shrek malicioso",
+        "precio": 560,
+        "categoria": "shrek",
+        "imagen": "/assets/IMG/shrek/shrek2.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-shrek-shrek3",
+        "nombre": "Shrek buchón",
+        "precio": 750,
+        "categoria": "shrek",
+        "imagen": "/assets/IMG/shrek/shrek3.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-shrimp",
+        "nombre": "Skoliosis",
+        "precio": 530,
+        "categoria": "shrimp",
+        "imagen": "/assets/IMG/shrimp/shrimp_escoliosis.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-shrimp-forgiveme",
+        "nombre": "Forgive me lord",
+        "precio": 450,
+        "categoria": "shrimp",
+        "imagen": "/assets/IMG/shrimp/shrimp_forgiveme.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-shrimp-game",
+        "nombre": "Shrimp Game",
+        "precio": 850,
+        "categoria": "shrimp",
+        "imagen": "/assets/IMG/shrimp/shrimp_game.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    },
+    {
+        "id": "prod-shrimp-silla",
+        "nombre": "Shrimp posture",
+        "precio": 750,
+        "categoria": "shrimp",
+        "imagen": "/assets/IMG/shrimp/shrimp_silla.jpeg",
+        "detalles": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum at ex a tellus fringilla euismod et pharetra justo. Sed iaculis mattis varius. Praesent volutpat elementum lacus sit amet pretium. Donec gravida lacus nisl, ac posuere turpis imperdiet eget. Integer magna risus, facilisis nec facilisis et, blandit quis felis. Nunc at facilisis libero. Nullam dapibus massa dolor, at aliquet metus tempor ac. Quisque vestibulum elit ac mollis pretium. "
+    }
+]
+

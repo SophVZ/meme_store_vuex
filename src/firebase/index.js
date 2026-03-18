@@ -1,8 +1,8 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from 'firebase/auth';
-import { getDatabase } from 'firebase/database'
+import { getFirestore } from 'firebase/firestore'
 
-const firebaseConfig = {
+export const firebaseConfig = {
     apiKey: "AIzaSyAkOsxrx92Q02q3bBFufsVyGEh7R3Phs5c",
     authDomain: "memestorevuex.firebaseapp.com",
     projectId: "memestorevuex",
@@ -11,7 +11,6 @@ const firebaseConfig = {
     appId: "1:402182202015:web:bd14a163dcdc6fc2a678aa"
 };
 
-const app = initializeApp(firebaseConfig);
-
-export const auth=getAuth(app);
-export const db=getDatabase(app);
+export const firebaseApp = initializeApp(firebaseConfig);
+export const auth=getAuth(firebaseApp);
+export const db=getFirestore(firebaseApp);

@@ -4,5 +4,17 @@ import router from './router'
 import store from './store'
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import { VueFire, VueFireAuth } from 'vuefire';
+import { firebaseApp } from './firebase';
 
-createApp(App).use(store).use(router).mount('#app')
+const app=createApp(App)
+app.use(store)
+app.use(router)
+
+app.use(VueFire, {
+    firebaseApp,
+    modules:[
+        VueFireAuth(),
+    ],
+})
+app.mount('#app')

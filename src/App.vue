@@ -6,6 +6,33 @@
   <router-view/>
 </template>
 
+<script>
+export default {
+  name: 'App',
+  // Si tienes data, va aquí arriba
+  data() {
+    return {
+      // tus variables locales
+    }
+  }, // <--- No olvides esta coma si tienes data
+
+mounted() {
+  console.log("App montada");
+  // LLAMA A ESTA LÍNEA PARA LLENAR FIREBASE:
+  this.$store.dispatch('subirJsonAFirebase');
+  
+  // LLAMA A ESTA PARA TRAERLOS A LA WEB:
+  this.$store.dispatch('cargarProductos');
+}, // <--- Asegúrate de que esta coma exista si sigue otra propiedad abajo
+
+  computed: {
+    misProductos() {
+      return this.$store.state.productos;
+    }
+  }
+}
+</script>
+
 <style>
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
