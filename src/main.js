@@ -5,7 +5,7 @@ import store from './store'
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 import { VueFire, VueFireAuth } from 'vuefire';
-import { firebaseApp } from './firebase';
+import { firebaseApp } from './firebase/firebase';
 
 const app=createApp(App)
 app.use(store)
